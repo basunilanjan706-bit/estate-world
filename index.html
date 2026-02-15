@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estate World - Real Estate</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #f1f1f1;
+    }
+
+    header {
+      background: #000;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #333;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      padding: 80px 40px;
+      text-align: center;
+      background: linear-gradient(to bottom, #111, #000);
+    }
+
+    .hero h2 {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #aaa;
+      margin-bottom: 30px;
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* SEARCH BAR */
+    .search-box {
+      max-width: 950px;
+      margin: auto;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 20px;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .search-box input,
+    .search-box select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box button {
+      background: #444;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      padding: 12px;
+    }
+
+    .search-box button:hover {
+      background: #666;
+    }
+
+    section {
+      padding: 60px 40px;
+    }
+
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    /* PROPERTY LIST */
+    .property-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .property-card {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .property-card:hover {
+      transform: translateY(-6px);
+      border: 1px solid #666;
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .property-content {
+      padding: 18px;
+    }
+
+    .property-content h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .property-content p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #fff;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn-enquiry {
+      background: #444;
+      color: #fff;
+    }
+
+    .btn-enquiry:hover {
+      background: #666;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      opacity: 0.85;
+    }
+
+    .btn-delete {
+      background: crimson;
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      opacity: 0.85;
+    }
+
+    /* FORM */
+    .form-box {
+      max-width: 750px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    .form-box label {
+      display: block;
+      margin: 12px 0 6px;
+      color: #ccc;
+      font-size: 15px;
+    }
+
+    .form-box input,
+    .form-box select,
+    .form-box textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-box textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .form-box button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #444;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-box button:hover {
+      background: #666;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 700px;
+    }
+
+    .contact-box p {
+      margin-bottom: 10px;
+      color: #bbb;
+      font-size: 16px;
+    }
+
+    .contact-box a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      border-top: 1px solid #333;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      .hero h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Estate World</h1>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#properties">Properties</a>
+      <a href="#post">Post Property</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero" id="home">
+    <h2>India’s Trusted Property Platform</h2>
+    <p>
+      Buy, Sell & Rent commercial properties and lands with Estate World.
+      Verified deals, best pricing and fast support.
+    </p>
+
+    <div class="search-box">
+      <input type="text" id="searchLocation" placeholder="Enter Location (e.g. Kolkata)">
+      <select id="searchType">
+        <option value="all">All</option>
+        <option value="sale">For Sale</option>
+        <option value="rent">For Rent</option>
+      </select>
+
+      <select id="searchBudget">
+        <option value="all">Any Budget</option>
+        <option value="50000">Below ₹50,000</option>
+        <option value="100000">Below ₹1,00,000</option>
+        <option value="5000000">Below ₹50 Lakhs</option>
+        <option value="20000000">Below ₹2 Crore</option>
+      </select>
+
+      <button onclick="searchProperties()">Search</button>
+    </div>
+  </div>
+
+  <!-- PROPERTIES -->
+  <section id="properties">
+    <h2>All Properties</h2>
+    <div class="property-list" id="propertyList"></div>
+  </section>
+
+  <!-- POST PROPERTY -->
+  <section id="post">
+    <h2>Post Your Property</h2>
+    <p style="color:#bbb; margin-bottom:20px;">
+      Fill the form and your property will remain saved permanently.
+    </p>
+
+    <div class="form-box">
+      <label>Property Title</label>
+      <input type="text" id="pTitle" placeholder="e.g. Commercial Land in Kolkata">
+
+      <label>Property Type</label>
+      <select id="pType">
+        <option value="sale">For Sale</option>
+        <option value="rent">For Rent</option>
+      </select>
+
+      <label>Location</label>
+      <input type="text" id="pLocation" placeholder="e.g. New Town">
+
+      <label>Size</label>
+      <input type="text" id="pSize" placeholder="e.g. 2000 sq.ft / 5 Katha">
+
+      <label>Price (Number only)</label>
+      <input type="number" id="pPrice" placeholder="e.g. 50000">
+
+      <label>Image URL (optional)</label>
+      <input type="text" id="pImg" placeholder="Paste image link here">
+
+      <label>Description</label>
+      <textarea id="pDesc" placeholder="Write property details..."></textarea>
+
+      <button onclick="addProperty()">Add Property</button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+      <p><b>Name:</b> Nilanjan Basu</p>
+      <p><b>Mobile:</b> <a href="tel:7980732921">7980732921</a></p>
+      <p><b>WhatsApp:</b> <a href="https://wa.me/917980732921" target="_blank">Chat on WhatsApp</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Estate World | Real Estate Platform</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    let defaultProperties = [
+      {
+        title: "Commercial Plot - Kolkata",
+        type: "sale",
+        location: "kolkata",
+        size: "5 Katha",
+        price: 12500000,
+        img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=60",
+        desc: "Perfect commercial plot for investment and business development."
+      },
+      {
+        title: "Office Space - Salt Lake",
+        type: "rent",
+        location: "salt lake",
+        size: "1500 sq.ft",
+        price: 55000,
+        img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=60",
+        desc: "Prime office space for IT companies and startups."
+      }
+    ];
+
+    function loadProperties() {
+      let saved = JSON.parse(localStorage.getItem("estateProperties"));
+
+      if (!saved || saved.length === 0) {
+        localStorage.setItem("estateProperties", JSON.stringify(defaultProperties));
+        saved = defaultProperties;
+      }
+
+      displayProperties(saved);
+    }
+
+    function displayProperties(properties) {
+      let list = document.getElementById("propertyList");
+      list.innerHTML = "";
+
+      properties.forEach((p, index) => {
+        let card = `
+          <div class="property-card" data-type="${p.type}" data-location="${p.location}" data-price="${p.price}">
+            <img src="${p.img}">
+            <div class="property-content">
+              <h3>${p.title}</h3>
+              <p><b>Type:</b> ${p.type.toUpperCase()}</p>
+              <p><b>Size:</b> ${p.size}</p>
+              <p><b>Location:</b> ${p.location.toUpperCase()}</p>
+              <p class="price">₹ ${p.price}</p>
+              <p style="color:#aaa; font-size:13px; margin-top:5px;">${p.desc}</p>
+
+              <div class="btns">
+                <button class="btn btn-enquiry" onclick="whatsappMsg('${p.title}')">Enquiry</button>
+                <button class="btn btn-whatsapp" onclick="whatsappMsg('${p.title}')">WhatsApp</button>
+                <button class="btn btn-delete" onclick="deleteProperty(${index})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+        list.innerHTML += card;
+      });
+    }
+
+    function whatsappMsg(propertyName) {
+      let msg = `Hello Estate World, I am interested in: ${propertyName}. Please share more details.`;
+      let url = "https://wa.me/917980732921?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+
+    function addProperty() {
+      let title = document.getElementById("pTitle").value;
+      let type = document.getElementById("pType").value;
+      let location = document.getElementById("pLocation").value.toLowerCase();
+      let size = document.getElementById("pSize").value;
+      let price = document.getElementById("pPrice").value;
+      let img = document.getElementById("pImg").value;
+      let desc = document.getElementById("pDesc").value;
+
+      if (title === "" || location === "" || size === "" || price === "") {
+        alert("Please fill all required fields!");
+        return;
+      }
+
+      if (img === "") {
+        img = "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=60";
+      }
+
+      let saved = JSON.parse(localStorage.getItem("estateProperties")) || [];
+
+      saved.push({
+        title: title,
+        type: type,
+        location: location,
+        size: size,
+        price: parseInt(price),
+        img: img,
+        desc: desc
+      });
+
+      localStorage.setItem("estateProperties", JSON.stringify(saved));
+
+      alert("Property Added Successfully!");
+      displayProperties(saved);
+
+      document.getElementById("pTitle").value = "";
+      document.getElementById("pLocation").value = "";
+      document.getElementById("pSize").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pImg").value = "";
+      document.getElementById("pDesc").value = "";
+    }
+
+    function deleteProperty(index) {
+      let saved = JSON.parse(localStorage.getItem("estateProperties")) || [];
+      saved.splice(index, 1);
+      localStorage.setItem("estateProperties", JSON.stringify(saved));
+      displayProperties(saved);
+    }
+
+    function searchProperties() {
+      let location = document.getElementById("searchLocation").value.toLowerCase();
+      let type = document.getElementById("searchType").value;
+      let budget = document.getElementById("searchBudget").value;
+
+      let properties = JSON.parse(localStorage.getItem("estateProperties")) || [];
+
+      let filtered = properties.filter(p => {
+        let locationMatch = p.location.includes(location) || location === "";
+        let typeMatch = (type === "all" || p.type === type);
+        let budgetMatch = (budget === "all" || p.price <= parseInt(budget));
+
+        return locationMatch && typeMatch && budgetMatch;
+      });
+
+      displayProperties(filtered);
+    }
+
+    loadProperties();
+  </script>
+
+</body>
+</html>
